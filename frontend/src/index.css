@@ -1,93 +1,91 @@
-/* ---------------- GLOBAL ---------------- */
+/* ================= GLOBAL RESET ================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  color: #222;
+  background-color: #fff;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* ================= FOOTER ================= */
+
+footer {
+  background-color: rgb(250, 250, 250);
 }
 
-.nav-link {
-  margin-left: 40px;
-}
+/* ================= REMOVE ALL DEFAULT STYLES ================= */
 
-/* ---------------- SUPPORT PAGE ---------------- */
-
-#supportHero {
-  background-color: rgb(56, 126, 209);
-  color: white;
-}
-
-/* Buttons replacing anchor tags (Hero section) */
-#supportHero button {
-  background: none;
-  border: none;
-  padding: 0;
-  color: white;
+footer a,
+footer button {
+  all: unset;              /* removes bootstrap + default styles */
+  display: block;
   cursor: pointer;
+  font-family: inherit;
+}
+
+/* ================= FOOTER HEADINGS ================= */
+
+footer p {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 10px;
+}
+
+/* ================= FOOTER LINKS ================= */
+
+footer a,
+footer button {
+  font-size: 14px;
+  color: #387ed1;
+  line-height: 1.8;
+  margin: 2px 0;
+}
+
+/* Hover (Zerodha-style) */
+footer a:hover,
+footer button:hover {
+  color: #1a5fb4;
   text-decoration: underline;
-  font: inherit;
 }
 
-/* Layout wrapper */
-#supportWrapper {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0 150px;
-}
-
-/* Search input */
-#supportHero input {
-  padding: 20px 50px;
-  width: 100%;
-  font-size: 20px;
-  border-radius: 10px;
-  border: none;
+/* Remove focus borders */
+footer a:focus-visible,
+footer button:focus-visible {
   outline: none;
 }
 
-/* ---------------- CREATE TICKET LINKS ---------------- */
+/* ================= COPYRIGHT TEXT ================= */
 
-/* Reusable link-styled button */
-.support-link {
-  display: block;
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 6px 0;
-  color: #387ed1;
-  cursor: pointer;
-  text-decoration: underline;
-  font-size: 14px;
-  text-align: left;
+footer .col:first-child p {
+  font-weight: 400;
+  color: #444;
 }
 
-/* Hover & focus for accessibility */
-.support-link:hover,
-#supportHero button:hover {
-  opacity: 0.85;
+/* ================= DISCLAIMER ================= */
+
+footer .text-muted p {
+  font-size: 13px;
+  font-weight: 400;
+  color: #666;
+  line-height: 1.7;
 }
 
-.support-link:focus,
-#supportHero button:focus {
-  outline: 2px solid rgba(56, 126, 209, 0.6);
-  outline-offset: 2px;
-}
+/* ================= RESPONSIVE ================= */
 
-/* ---------------- LIST CLEANUP ---------------- */
+@media (max-width: 768px) {
+  footer .row {
+    row-gap: 2rem;
+  }
 
-ol {
-  padding-left: 20px;
-}
-
-li {
-  margin-bottom: 8px;
+  footer img {
+    width: 60% !important;
+  }
 }

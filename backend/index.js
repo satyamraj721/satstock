@@ -4,13 +4,43 @@ const cors = require("cors");
 require("dotenv").config();
 
 const app = express();
-const PORT = process.env.PORT || 10000;
+const PORT = process.env.PORT || 5000;
 
 /* =======================
    MIDDLEWARE
 ======================= */
-app.use(cors());
+const defaultCorsOrigins = [
+  "http://localhost:3000",
+  "https://satstock-xo91.vercel.app",
+  "https://satstock-gamma.vercel.app",
+];
+
+const allowedOrigins = (
+  process.env.CORS_ORIGIN || defaultCorsOrigins.join(",")
+)
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+  })
+);
 app.use(express.json());
+
+/* =======================
+   ROOT TEST ROUTE
+======================= */
+app.get("/", (req, res) => {
+  res.send("Backend is running");
+});
+
+app.get("/health", (req, res) => {
+  const ready = mongoose.connection.readyState === 1;
+  res.status(ready ? 200 : 503).json({ status: ready ? "ok" : "unavailable" });
+});
 
 /* =======================
    MONGODB CONNECTION
@@ -38,7 +68,7 @@ app.get("/allHoldings", async (req, res) => {
   try {
     const allHoldings = await HoldingsModel.find({});
     res.json(allHoldings);
-  } catch (err) {
+  } catch {
     res.status(500).send("Error fetching holdings");
   }
 });
@@ -47,7 +77,7 @@ app.get("/allPositions", async (req, res) => {
   try {
     const allPositions = await PositionsModel.find({});
     res.json(allPositions);
-  } catch (err) {
+  } catch {
     res.status(500).send("Error fetching positions");
   }
 });
@@ -56,7 +86,7 @@ app.get("/allOrders", async (req, res) => {
   try {
     const allOrders = await OrdersModel.find({});
     res.json(allOrders);
-  } catch (err) {
+  } catch {
     res.status(500).send("Error fetching orders");
   }
 });
@@ -149,13 +179,24 @@ app.post("/newOrder", async (req, res) => {
 ======================= */
 app.post("/signup", async (req, res) => {
   try {
-    const { email, username, password } = req.body;
+    const { email, username, password } = req.body ?? {};
+
+    if (
+      typeof email !== "string" || !email.trim() ||
+      typeof username !== "string" || !username.trim() ||
+      typeof password !== "string" || !password
+    ) {
+      return res.status(400).json({ error: "All fields are required" });
+    }
 
     await UserModel.create({ email, username, password });
-
     res.status(201).json({ message: "User registered successfully" });
   } catch (err) {
-    res.status(500).json({ error: "Error registering user" });
+    if (err.code === 11000) {
+      return res.status(409).json({ error: "Email or username already in use" });
+    }
+    console.error("Signup failed:", err.name);
+    res.status(500).json({ error: "Signup failed" });
   }
 });
 
@@ -164,4 +205,5 @@ app.post("/signup", async (req, res) => {
 ======================= */
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+  console.log(`CORS allowed origins: ${allowedOrigins.join(", ")}`);
 });

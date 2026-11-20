@@ -1,0 +1,40 @@
+/* ========= PRODUCT PAGE RESET ========= */
+
+.product-page * {
+  box-shadow: none !important;
+}
+
+.product-page button,
+.product-page a,
+.product-page .btn,
+.product-page .btn-primary {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+}
+
+/* Links */
+
+.product-page a {
+  color: #387ed1 !important;
+  text-decoration: none !important;
+}
+
+.product-page a:hover {
+  text-decoration: underline !important;
+  color: #1a5fb4 !important;
+}
+
+/* CTA */
+
+.product-cta {
+  display: inline-block !important;
+  padding: 12px 36px !important;
+  background: linear-gradient(135deg, #387ed1, #4f8ef7) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+}
