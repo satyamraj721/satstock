@@ -40,3 +40,9 @@ cp frontend/.env.example frontend/.env
 ```
 
 On Vercel, set `REACT_APP_API_URL=https://satstock.onrender.com` for the frontend and redeploy after changing the variable. On Render, set `MONGODB_URI` and, if you use a custom frontend domain or preview, set `CORS_ORIGIN` to the comma-separated list of exact frontend origins that need access (including any default origins you still use). Origins omit the trailing slash.
+
+### Deployment settings
+
+- **Vercel frontend** uses the `frontend` Root Directory. Its configuration builds with `npm run build`, serves `build`, and supports direct links such as `/signup`.
+- **Netlify frontend** uses the repository's root `netlify.toml`. It builds from `frontend` and publishes `frontend/build`. The frontend's `public/_redirects` handles direct links.
+- **Render API** uses the `backend` Root Directory, `npm ci` as the build command, `npm start` as the start command, and `/health` as the health check path. The health endpoint returns 200 when MongoDB is connected and 503 otherwise.
