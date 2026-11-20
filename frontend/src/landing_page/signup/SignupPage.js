@@ -4,8 +4,8 @@ import styles from "./SignupPage.module.css";
 
 function SignupPage() {
   const apiBaseUrl =
-    process.env.REACT_APP_API_URL ||
-    "https://satstock.onrender.com";
+    (process.env.REACT_APP_API_URL?.trim() || "https://satstock.onrender.com")
+      .replace(/\/+$/, "");
   const [formData, setFormData] = useState({
     email: "",
     username: "",
@@ -14,6 +14,7 @@ function SignupPage() {
 
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -23,6 +24,7 @@ function SignupPage() {
     e.preventDefault();
     setMessage("");
     setError("");
+    setLoading(true);
 
     try {
       const response = await axios.post(
@@ -30,7 +32,7 @@ function SignupPage() {
         formData
       );
 
-      setMessage(response.data.message);
+      setMessage(response.data.message || "Signup successful");
       setFormData({ email: "", username: "", password: "" });
     } catch (err) {
       if (err.response?.data?.error) {
@@ -42,6 +44,8 @@ function SignupPage() {
       } else {
         setError("Signup failed");
       }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -92,9 +96,10 @@ function SignupPage() {
 
           <button
             type="submit"
+            disabled={loading}
             className={styles.button}
           >
-            Create Account
+            {loading ? "Signing up..." : "Create Account"}
           </button>
         </form>
 

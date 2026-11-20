@@ -33,8 +33,10 @@ link  holdinng - https://satstock-gamma.vercel.app/
 
 ## 🔧 Environment Setup
 
-Create a frontend environment file to point the React app at the Render API:
+For local development, copy `frontend/.env.example` to `frontend/.env`. Set `REACT_APP_API_URL=http://localhost:5000` to use a local backend, or leave the example value to use Render:
 
 ```
 cp frontend/.env.example frontend/.env
 ```
+
+On Vercel, set `REACT_APP_API_URL=https://satstock.onrender.com` for the frontend and redeploy after changing the variable. On Render, set `MONGODB_URI` and, if you use a custom frontend domain or preview, set `CORS_ORIGIN` to the comma-separated list of exact frontend origins that need access (including any default origins you still use). Origins omit the trailing slash.
